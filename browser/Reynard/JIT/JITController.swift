@@ -60,13 +60,18 @@ final class JITController {
             name: .jitEndpointMonitorDidFail,
             object: nil
         )
-        
+        /*
         guard usePtraceJIT() || !isDDIMissing() else {
             hasHandledFailure = true
             presentMissingDDIFailureScreen()
             return
         }
-    }
+    }*/
+        if !usePtraceJIT() {
+            activateJITLessMode()
+            return
+            // Jailbreak/TrollStore-style JIT path.
+        }
     
     private func isDDIMissing() -> Bool {
         Prefs.JITSettings.isJITEnabled && !DDIManager.shared.hasRequiredDDIFiles()
