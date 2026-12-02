@@ -17,7 +17,7 @@ permissions:
 
 jobs:
   build-ios12-deb:
-    if: ${{ github.repository_owner == 'MCPEngu' }}
+    if: ${{ github.repository_owner == 'Payam-AX' }}
     name: Build iOS 12 Jailbroken (.deb)
     runs-on: macos-26
     env:
